@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seeds and Parts: Elementary SEL Curriculum</title>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --sage: #8B9D83;
+            --deep-green: #4A5D47;
+            --warm-brown: #7D6B5D;
+            --cream: #FAF7F2;
+            --soft-white: #FFFFFF;
+            --earth: #9B8673;
+            --accent-gold: #C9A96E;
+        }
+
+        body {
+            font-family: 'Work Sans', sans-serif;
+            background: linear-gradient(135deg, var(--cream) 0%, #F5F0E8 100%);
+            color: var(--deep-green);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px 30px;
+            background: linear-gradient(to bottom, rgba(139, 157, 131, 0.1), transparent);
+            border-radius: 20px 20px 0 0;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: var(--deep-green);
+            margin-bottom: 10px;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--sage);
+            font-weight: 400;
+        }
+
+        .tagline {
+            font-size: 0.95rem;
+            color: var(--earth);
+            margin-top: 15px;
+            font-style: italic;
+        }
+
+        /* Tabs Navigation */
+        .tabs-nav {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 0;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            padding: 0 10px;
+            scrollbar-width: thin;
+            scrollbar-color: var(--sage) transparent;
+        }
+
+        .tabs-nav::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        .tabs-nav::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .tabs-nav::-webkit-scrollbar-thumb {
+            background: var(--sage);
+            border-radius: 3px;
+        }
+
+        .tab-btn {
+            flex-shrink: 0;
+            padding: 12px 24px;
+            background: var(--soft-white);
+            border: 2px solid var(--sage);
+            color: var(--deep-green);
+            font-family: 'Work Sans', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-radius: 12px 12px 0 0;
+            position: relative;
+        }
+
+        .tab-btn:hover {
+            background: rgba(139, 157, 131, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .tab-btn.active {
+            background: var(--sage);
+            color: var(--soft-white);
+            border-color: var(--sage);
+        }
+
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--sage);
+        }
+
+        /* Tab Content */
+        .tabs-content {
+            background: var(--soft-white);
+            border-radius: 0 12px 12px 12px;
+            padding: 40px;
+            box-shadow: 0 4px 20px rgba(74, 93, 71, 0.08);
+            min-height: 500px;
+        }
+
+        .tab-pane {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .tab-pane.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Typography */
+        h2 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2rem;
+            color: var(--deep-green);
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(139, 157, 131, 0.3);
+        }
+
+        h3 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.5rem;
+            color: var(--sage);
+            margin: 30px 0 15px;
+        }
+
+        h4 {
+            font-weight: 600;
+            color: var(--deep-green);
+            margin: 25px 0 12px;
+            font-size: 1.1rem;
+        }
+
+        p {
+            margin-bottom: 15px;
+            color: var(--deep-green);
+        }
+
+        ul, ol {
+            margin: 15px 0 15px 25px;
+        }
+
+        li {
+            margin-bottom: 10px;
+            color: var(--deep-green);
+        }
+
+        strong {
+            color: var(--deep-green);
+            font-weight: 600;
+        }
+
+        em {
+            color: var(--earth);
+        }
+
+        /* Lesson Flow Sections */
+        .lesson-section {
+            background: linear-gradient(135deg, rgba(139, 157, 131, 0.05), rgba(201, 169, 110, 0.05));
+            border-left: 4px solid var(--sage);
+            padding: 20px 25px;
+            margin: 25px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .lesson-section h4 {
+            margin-top: 0;
+            color: var(--sage);
+        }
+
+        /* Info Boxes */
+        .info-box {
+            background: rgba(201, 169, 110, 0.1);
+            border: 2px solid var(--accent-gold);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .info-box h4 {
+            margin-top: 0;
+            color: var(--warm-brown);
+        }
+
+        .warning-box {
+            background: rgba(125, 107, 93, 0.1);
+            border: 2px solid var(--warm-brown);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .warning-box h4 {
+            margin-top: 0;
+            color: var(--warm-brown);
+        }
+
+        /* Printables Section */
+        .printable-card {
+            background: var(--soft-white);
+            border: 2px solid var(--sage);
+            border-radius: 12px;
+            padding: 25px;
+            margin: 20px 0;
+            box-shadow: 0 2px 10px rgba(74, 93, 71, 0.05);
+        }
+
+        .printable-card h3 {
+            margin-top: 0;
+            color: var(--deep-green);
+        }
+
+        .print-btn {
+            background: var(--sage);
+            color: var(--soft-white);
+            border: none;
+            padding: 12px 28px;
+            font-family: 'Work Sans', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 500;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+            display: inline-block;
+        }
+
+        .print-btn:hover {
+            background: var(--deep-green);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(74, 93, 71, 0.2);
+        }
+
+        /* Printable Templates */
+        .printable-template {
+            display: none;
+            background: white;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        .printable-template[style*="display: block"] {
+            display: block !important;
+        }
+
+        .print-header {
+            background: var(--sage);
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .back-btn, .print-now-btn {
+            background: var(--soft-white);
+            color: var(--deep-green);
+            border: 2px solid var(--deep-green);
+            padding: 10px 20px;
+            font-family: 'Work Sans', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 500;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover, .print-now-btn:hover {
+            background: var(--deep-green);
+            color: var(--soft-white);
+            transform: translateY(-2px);
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+            
+            .container {
+                display: none !important;
+            }
+            
+            .print-header {
+                display: none !important;
+            }
+            
+            .printable-template {
+                display: block !important;
+            }
+            
+            @page {
+                margin: 0.5in;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .print-header {
+                padding: 15px;
+                gap: 10px;
+            }
+
+            .back-btn, .print-now-btn {
+                padding: 8px 16px;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .tabs-content {
+                padding: 25px 20px;
+            }
+
+            .tab-btn {
+                padding: 10px 16px;
+                font-size: 0.9rem;
+            }
+
+            h2 {
+                font-size: 1.6rem;
+            }
+
+            h3 {
+                font-size: 1.3rem;
+            }
+        }
+
+        /* Learning Targets */
+        .targets {
+            background: rgba(139, 157, 131, 0.08);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .targets h4 {
+            margin-top: 0;
+            color: var(--sage);
+        }
+
+        .targets ul {
+            margin-left: 20px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: var(--earth);
+            font-size: 0.9rem;
+            margin-top: 40px;
+        }
+
+        .references {
+            font-size: 0.85rem;
+            color: var(--earth);
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(139, 157, 131, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Seeds and Parts</h1>
+            <p class="subtitle">A Three-Lesson SEL Curriculum for Elementary Students (Ages 6–9)</p>
+            <p class="tagline">Teaching children to notice emotions as inner experiences they can observe and care for</p>
+        </header>
+
+        <nav class="tabs-nav">
+            <button class="tab-btn active" onclick="openTab(event, 'intro')">Introduction</button>
+            <button class="tab-btn" onclick="openTab(event, 'lesson1')">Lesson 1</button>
+            <button class="tab-btn" onclick="openTab(event, 'lesson2')">Lesson 2</button>
+            <button class="tab-btn" onclick="openTab(event, 'lesson3')">Lesson 3</button>
+            <button class="tab-btn" onclick="openTab(event, 'extension')">Extension</button>
+            <button class="tab-btn" onclick="openTab(event, 'printables')">Printables</button>
+            <button class="tab-btn" onclick="openTab(event, 'notes')">Teacher Notes</button>
+        </nav>
+
+        <div class="tabs-content">
+            <!-- Introduction Tab -->
+            <div id="intro" class="tab-pane active">
+                <h2>Introduction for Adults</h2>
+                
+                <h3>What This Curriculum Is</h3>
+                <p>This is a three-lesson social–emotional learning sequence for elementary students (ages 6–9), plus an optional creative extension. It teaches children to notice emotions as inner experiences they can observe and care for, rather than as fixed identities.</p>
+                
+                <p>The curriculum weaves together two sources:</p>
+                
+                <div class="info-box">
+                    <h4>Thich Nhat Hanh's "Seeds" Metaphor</h4>
+                    <p>Thich Nhat Hanh, a Buddhist teacher and peace activist, described the mind as a garden containing many seeds: seeds of joy, calm, anger, fear, compassion, and so on. When life events "water" these seeds, they sprout as feelings and impulses in the moment. We cannot remove seeds from the garden, but we can learn which ones to water and which to tend with care.</p>
+                </div>
+
+                <div class="info-box">
+                    <h4>Internal Family Systems (IFS)</h4>
+                    <p>IFS is a psychotherapy model that understands the mind as made up of different "parts"—inner sub-personalities or clusters of feelings that show up in particular situations. Instead of saying "I am angry," a person might say "a part of me is angry." The key idea is that there is also a centered "Self"—a calm, clear, compassionate inner presence—that can listen to and care for any part, even difficult ones. No part is inherently bad; all parts are trying to help in their own way.</p>
+                </div>
+
+                <p><strong>For children,</strong> this curriculum does not teach therapy. It borrows only the developmentally natural pieces: "I have different sides inside," "none of my parts are bad," and "there is a part of me (Self) that can be kind and listen." These align with standard social–emotional learning goals: identifying emotions, building self-awareness, and developing coping skills.</p>
+
+                <h3>Why These Two Together</h3>
+                <p>The seeds metaphor gives children a poetic, natural image (a garden) that is easy to remember and draw. The parts language gives them permission to step back from a big feeling and notice it, as something inside them rather than as all of them. Together, they create space:</p>
+                
+                <p><em>"I am not my anger; I have an angry part, and I also have a Self that can notice and care for it. What seed am I watering right now?"</em></p>
+
+                <div class="warning-box">
+                    <h4>What This Is Not</h4>
+                    <ul>
+                        <li>This is not therapy or trauma processing.</li>
+                        <li>This is not a replacement for trained mental health support when a child needs it.</li>
+                        <li>This is not an expectation that children will disclose painful stories or private struggles.</li>
+                        <li>This does not assume prior knowledge of Buddhism, IFS, or any other framework on the part of teachers or parents.</li>
+                    </ul>
+                </div>
+
+                <h3>What Adults Need to Know</h3>
+                
+                <p><strong>You do not need to be trained in IFS or meditation to teach this.</strong> You need:</p>
+                <ul>
+                    <li>A basic comfort with the language introduced here.</li>
+                    <li>The ability to model a calm, curious attitude toward feelings (yours and children's).</li>
+                    <li>Clear boundaries: practices are light, optional, and always bounded by "you can pass."</li>
+                    <li>Consistency in how you frame these ideas across the three lessons.</li>
+                </ul>
+
+                <h4>Core Concepts in Plain Language</h4>
+
+                <div class="lesson-section">
+                    <h4>The Seeds</h4>
+                    <p>Inside each person is a garden of seeds. These seeds are qualities and emotions: calm, joy, anger, fear, kindness, silliness, worry, courage. When something happens—a friend laughs, we lose a game, we get praise—a seed wakes up and grows into a feeling or impulse in that moment.</p>
+                    
+                    <p>We cannot throw seeds away. We cannot have a garden with only "good" seeds. But we can learn to water some seeds more often (calm, courage, kindness) and to tend other seeds gently so they do less harm (anger, fear). Over time, through small choices about what we pay attention to and what we practice, different seeds grow stronger or quieter.</p>
+                    
+                    <p><strong>For children:</strong> Emotions come and go like seeds sprouting. I can notice them, care for them, and influence what grows.</p>
+                </div>
+
+                <div class="lesson-section">
+                    <h4>Parts and Self</h4>
+                    <p><strong>Everyone has parts.</strong> A part is a cluster of feelings, thoughts, and body sensations that tends to show up in certain situations. For example:</p>
+                    <ul>
+                        <li>"The part of me that worries when I might be wrong."</li>
+                        <li>"The part of me that gets angry when things feel unfair."</li>
+                        <li>"The part of me that gets silly when I'm nervous."</li>
+                    </ul>
+                    
+                    <p>These parts are not problems. They developed because they were trying to help. The anxious part developed to help you be careful. The angry part developed to help you stand up for yourself. The silly part developed to help you feel less alone.</p>
+                    
+                    <p>But sometimes a part takes over, and you feel like that part is all of you. That is where Self comes in.</p>
+                    
+                    <p><strong>Self</strong> is a centered, calm inner presence that can notice any part without being taken over by it. Self is curious, not judgmental. Self can say to a part: "I see you. I hear that you are trying to help. Thank you. I am here now, and I can take it from here."</p>
+                    
+                    <p>When Self is present, parts soften. They relax. They do not have to work so hard.</p>
+                    
+                    <p><strong>For children:</strong> I have different sides inside me. None of them are bad. There is a calm part of me (Self) that can listen and be kind to all of them.</p>
+                </div>
+
+                <h3>How They Work Together in This Curriculum</h3>
+                <ul>
+                    <li><strong>Lesson 1</strong> introduces the garden and names that we have parts.</li>
+                    <li><strong>Lesson 2</strong> teaches children to listen to one part from Self—to step into that calm, curious space and ask a part questions.</li>
+                    <li><strong>Lesson 3</strong> connects caring actions to "watering seeds"—choosing what to practice and pay attention to.</li>
+                    <li><strong>The extension lesson</strong> gives children a structured way to give voice to a part in poetry or song, deepening understanding without over-identifying.</li>
+                </ul>
+            </div>
+
+            <!-- Lesson 1 Tab -->
+            <div id="lesson1" class="tab-pane">
+                <h2>Lesson 1: I Have Many Seeds and Parts</h2>
+                
+                <div class="targets">
+                    <h4>Adult Aim</h4>
+                    <p>Introduce the mind-as-garden metaphor. Normalize that we have many inner characters or "parts" linked to different feelings. Build a basic somatic awareness (where in the body do I feel this?).</p>
+                    
+                    <h4>Child Learning Targets</h4>
+                    <ul>
+                        <li>I can name one feeling I have.</li>
+                        <li>I can point to where I feel it in my body.</li>
+                        <li>Feelings are like seeds that come and go; they are not who I am.</li>
+                    </ul>
+                </div>
+
+                <h3>Lesson Flow (30–35 minutes)</h3>
+
+                <div class="lesson-section">
+                    <h4>1. Opening: Context and Breath (5 minutes)</h4>
+                    
+                    <p><strong>Adult says:</strong></p>
+                    <p>"Today we are going to practice noticing our feelings and our bodies so we can take better care of them. This is not about good feelings or bad feelings. It is about being kind gardeners to everything that grows inside us.</p>
+                    
+                    <p>"We are going to use a slow breath to help our bodies know they can slow down and rest. You can do this with me, or you can just sit and feel your hands. There is no right way."</p>
+                    
+                    <p><strong>Breath with explanation and full choice:</strong></p>
+                    <p>"Breathe in slowly, as if you are gently smelling something sweet. Breathe out slowly, as if you are softly blowing a seed across the air. Let's try it together three times."</p>
+                    
+                    <p><em>(Do this with the group. Keep it simple and unhurried. Offer it as a tool, not a command.)</em></p>
+                </div>
+
+                <div class="lesson-section">
+                    <h4>2. Somatic Check-In (5 minutes)</h4>
+                    
+                    <p><strong>Adult asks:</strong></p>
+                    <p>"Now that you have slowed down a bit, notice your body. What does it feel like right now? Is it tight or soft? Heavy or bouncy? Warm or cool?"</p>
+                    
+                    <p><em>(Pause. Give time for noticing, not answering. Some children will want to share; some will not.)</em></p>
+                    
+                    <p>"Where do you feel your strongest feeling right now? Is it in your tummy, your chest, your throat, your face, your hands, or somewhere else?"</p>
+                    
+                    <p><strong>Activity:</strong></p>
+                    <p>Give each child a simple body outline (head, torso, arms, legs). Ask them to point to or circle the place where they feel something the most. Then ask them to write or tell you one word for what it feels like: tight, hot, wiggly, heavy, calm, buzzy, loose, etc.</p>
+                    
+                    <p><em>(This is not about accuracy. It is about the practice of turning inward and noticing.)</em></p>
+                </div>
+
+                <div class="lesson-section">
+                    <h4>3. Core Teaching: The Mind Garden (8–10 minutes)</h4>
+                    
+                    <p><strong>Adult tells this story, in own words:</strong></p>
+                    <p>"Inside each of us is a garden. In this garden are many seeds. There are seeds of calm, and seeds of joy. There are seeds of anger, seeds of worry, seeds of silliness, seeds of kindness, seeds of courage.</p>
+                    
+                    <p>"When something happens in the day—a friend laughs at you, you win a game, someone is mean—a seed wakes up and grows. That is a feeling.</p>
+                    
+                    <p>"Sometimes a seed grows into a little character, like a part of you. We might call it the Shy Part, or the Angry Part, or the Playful Part. These parts are not bad. They are trying to help you in their own way.</p>
+                    
+                    <p>"For a long time, you might not have noticed all these different parts. But they are always there. And the more you notice them, the kinder you can be to them, and the more you can choose which seeds to water."</p>
+                    
+                    <p><strong>Make it concrete:</strong></p>
+                    <p>Name 3–4 parts that kids see in school life. For example:</p>
+                    <ul>
+                        <li>"The part that worries about being wrong."</li>
+                        <li>"The part that gets mad about fairness."</li>
+                        <li>"The part that gets silly when nervous."</li>
+                        <li>"The part that wants to fit in."</li>
+                    </ul>
+                </div>
+
+                <div class="lesson-section">
+                    <h4>4. Activity: Draw Your Feeling Seed or Part (10–15 minutes)</h4>
+                    
+                    <p><strong>Prompt:</strong></p>
+                    <p>"Think of one feeling you had this week. It can be happy, sad, mad, worried, silly, calm—any feeling. Imagine it as a seed or a little character inside you. Draw it. You can give it a name if you want."</p>
+                    
+                    <p><strong>Sentence frames</strong> (children can dictate, fill in, or write, depending on age):</p>
+                    <ul>
+                        <li>"This part shows up when…"</li>
+                        <li>"In my body it feels like…"</li>
+                    </ul>
+                    
+                    <p><em>(Keep it open-ended. Some children will draw. Some will want to talk first. Some will write a lot. Honor all of it.)</em></p>
+                </div>
+
+                <div class="lesson-section">
+                    <h4>5. Closing: Introduce Self (3–5 minutes)</h4>
+                    
+                    <p><strong>Adult says:</strong></p>
+                    <p>"There is also something in you called Self. Self is the you who can notice all your seeds and parts and can be kind to them. Self is never bad, even when a big feeling is here. Self is the gardener.</p>
+                    
+                    <p>"When we come back next time, we will practice listening to one part, from Self."</p>
+                    
+                    <p><strong>Optional check-out:</strong></p>
+                    <p>"Who wants to share one seed or part you noticed today?" <em>(No pressure; this is invitation only.)</em></p>
+                </div>
+            </div>
+
+            <!-- Lesson 2 Tab -->
+            <div id="lesson2" class="tab-pane">
+                <h2>Lesson 2: Self Listens to One Part</h2>
+                
+                <div class="targets">
+                    <h4>Adult Aim</h4>
+                    <p>Give children a direct experience of stepping into a calm, curious inner presence (Self) and asking a part questions. Begin with a mild, safe feeling. Keep the role-play or conversation boundaried and light.</p>
+                    
+                    <h4>Child Learning Targets</h4>
+                    <ul>
+                        <li>I can remember that I have parts and that I also have Self.</li>
+                        <li>I can ask at least one curious question to a part.</li>
+                        <li>A part can tell me something about when it shows up and what it is trying to do.</li>
+                    </ul>
+                </div>
+
+                <h3>Lesson Flow (30–35 minutes)</h3>
+
+                <div class="lesson-section">
+                    <h4>1. Opening: Recap and Breath (5 minutes)</h4>
+                    
+                    <p><strong>Adult says:</strong></p>
+                    <p>"Last time we learned that we have many seeds and parts inside us, like a garden. Who remembers a part they drew?</p>
+                    
+                    <p>"Today we are going to practice listening to one part, from Self. We will use the same slow breath to help our bodies feel safe."</p>
+                    
+                    <p><strong>Breath</strong> (same as before, but now framed differently):</p>
+                    <p>"Breathe in slowly, as if smelling something gentle. Breathe out slowly. This helps our body know it is safe enough to listen inside."</p>
+                    
+                    <p><em>(Do three breaths together.)</em></p>
+                </div>
+
+                <div class="lesson-section">
+                    <h4>2. Somatic Check-In (5 minutes)</h4>
+                    
+                    <p><strong>Adult asks:</strong></p>
+                    <p>"Scan your body from head to feet. Where do you feel something the most today? Can you point to that place or just notice it in your mind?"</p>
+                    
+                    <p><em>(Pause for noticing.)</em></p>
+                    
+                    <p>"What does it feel like? Tight? Loose? Hot? Cool? Wiggly?"</p>
+                    
+                    <p><em>(Children name a sensation. Some may also name a feeling; that is a bonus.)</em></p>
+                </div>
+
+                <div class="lesson-section">
+                    <h4>3. Core Teaching: Self and Parts (8–10 minutes)</h4>
+                    
+                    <p><strong>Adult explains:</strong></p>
+                    <p>"Self is the part of you that can be calm, kind, and curious. It is like the gardener in your mind garden. When you are in Self, you can notice your feelings without being taken over by them.</p>
+                    
+                    <p>"A part is a feeling or inner character that might be strong or quiet. Sometimes a part gets loud, and it feels like that is all of you. But Self can say to a part: 'I see you. I hear you. I am listening.'</p>
+                    
+                    <p>"When Self listens, parts often relax. They do not have to work so hard."</p>
+                    
+                    <p><strong>Write three sample questions on the board or chart:</strong></p>
+                    <ul>
+                        <li>"What are you worried/mad/sad about?"</li>
+                        <li>"When do you usually show up?"</li>
+                        <li>"What do you wish I knew?"</li>
+                    </ul>
+                    
+                    <p><em>(Read these aloud. These are the tools children will use.)</em></p>
+                </div>
+
+                <div class="lesson-section">
+                    <h4>4. Role-Play with Clear Options and Boundaries (12–15 minutes)</h4>
+                    
+                    <p><strong>Step 1: Choose a part</strong></p>
+                    <p>Adult says: "Pick a feeling that is safe to explore here at school today. Not the scariest one, but something real. If a feeling feels too big, pick a different one."</p>
+                    
+                    <p><em>(Children think of one mild-to-moderate part from their life or from their drawing last lesson.)</em></p>
+                    
+                    <p><strong>Step 2: Choose how the part will speak</strong></p>
+                    <p>"Now, you get to choose how your part will speak. You can use:</p>
+                    <ul>
+                        <li>A doll</li>
+                        <li>A puppet</li>
+                        <li>Acting it out with a partner</li>
+                        <li>Speaking as your drawing</li>
+                        <li>Or just telling me in a part voice"</li>
+                    </ul>
+                    
+                    <p><em>(Offer choices. This gives children agency and makes it feel safe and playful.)</em></p>
+                    
+                    <p><strong>Step 3: Dialogue</strong></p>
+                    <p>In pairs or with the adult:</p>
+                    <ul>
+                        <li>One person is "Self" (calm, curious, kind).</li>
+                        <li>One person is "Part" (the feeling or inner character).</li>
+                        <li>Self uses at least one of the three posted questions.</li>
+                        <li>Part answers in first person: "I show up when..." or "I feel like..."</li>
+                    </ul>
+                    
+                    <p><em>(The adult models Self if needed. Keep it short—3–5 minutes per pair. Tone is gentle and curious, not clinical.)</em></p>
+                    
+                    <p><strong>Boundaries the adult restates:</strong></p>
+                    <p>"You do not have to talk about secrets. You do not have to share anything private. You can say 'pass' or 'not ready' at any time. This is practice, not therapy."</p>
+                </div>
+
+                <div class="lesson-section">
+                    <h4>5. Closing (3–5 minutes)</h4>
+                    
+                    <p><strong>Reflection prompts</strong> (children speak or write):</p>
+                    <ul>
+                        <li>"Something my part told Self was…"</li>
+                        <li>"One kind thing Self can say to a part is…"</li>
+                    </ul>
+                    
+                    <p><strong>Final settling:</strong></p>
+                    <p>"Take one slow breath. Put your hand on your heart or your belly. Remember: Self is the you who can listen and be kind to all your parts."</p>
+                </div>
+            </div>
+
+            <!-- Lesson 3 Tab -->
+            <div id="lesson3" class="tab-pane">
+                <h2>Lesson 3: Caring for a Part, Watering Seeds</h2>
+                
+                <div class="targets">
+                    <h4>Adult Aim</h4>
+                    <p>Connect the idea of "watering seeds" to concrete, child-friendly coping strategies. Help children see that what they do, what they think, and what they pay attention to all influence which seeds grow stronger.</p>
+                    
+                    <h4>Child Learning Targets</h4>
+                    <ul>
+                        <li>I can name at least one way to care for a part.</li>
+                        <li>I understand that choices (breath, movement, what I do, who I talk to) can help calm or support a part.</li>
+                        <li>I can make a personal "care plan" for one part I know.</li>
+                    </ul>
+                </div>
+
+                <h3>Lesson Flow (30–35 minutes)</h3>
+
+                <div class="lesson-section">
+                    <h4>1. Opening: Recap and Purpose (5 minutes)</h4>
+                    
+                    <p><strong>Adult says:</strong></p>
+                    <p>"We learned that Self can listen to parts. Today we learn what helps a part feel cared for. Remember the garden? When we water seeds of calm, courage, and kindness, those seeds grow stronger. Today we will make a plan for how to water good seeds when a part needs care."</p>
+                    
+                    <p><strong>Breath or mindful movement:</strong></p>
+                    <p>"Let's do three slow breaths" or "Let's take three mindful steps in place. Feel your feet on the ground. Each step says, 'I am here.'"</p>
+                    
+                    <p><em>(Offer choice: breathe or step, or just sit and feel.)</em></p>
+                </div>
+
+                <div class="lesson-section">
+                    <h4>2. Somatic Check-In (5 minutes)</h4>
+                    
+                    <p><strong>Adult asks:</strong></p>
+                    <p>"Notice your body now. Is it more awake, sleepy, tight, soft than before?"</p>
+                    
+                    <p><em>(Pause.)</em></p>
+                    
+                    <p>"Where in your body does a part need care right now? Point to it, or just know it in your mind."</p>
+                </div>
+
+                <div class="lesson-section">
+                    <h4>3. Core Teaching: Watering Seeds (8–10 minutes)</h4>
+                    
+                    <p><strong>Adult explains:</strong></p>
+                    <p>"Remember, in the garden, seeds grow when they are watered. When we speak kindly, breathe slowly, move our bodies, ask for help, or spend time with people we trust, we water seeds of calm, courage, and understanding.</p>
+                    
+                    <p>"When we say mean things to ourselves, stay stuck in fights, or spend a lot of time on things that make us more upset, we water seeds of anger and fear.</p>
+                    
+                    <p>"Self can choose which seeds to water, even when parts are loud and big."</p>
+                    
+                    <p><em>(Make it concrete with an example from school life: "If the Worried Part is loud about a test, we can water the Calm Seed by talking to a teacher, taking three slow breaths, or remembering one time we did okay.")</em></p>
+                    
+                    <p><strong>Group brainstorm:</strong></p>
+                    <p>"Let's think about different parts and what helps them. I will write our ideas on the board."</p>
+                    
+                    <p>Ask:</p>
+                    <ul>
+                        <li><strong>"What might help a Worried Part?"</strong> (Children answer: slow breaths, talking to an adult, naming 5 things in the room, hugging a toy, remembering something good.)</li>
+                        <li><strong>"What might help an Angry Part?"</strong> (Children answer: stomping safely outside, squeezing a pillow, drawing the anger, saying, "You are angry because you care about fairness.")</li>
+                        <li><strong>"What might help a Sad Part?"</strong> (Children answer: talking to someone, listening to soft music, cuddling a toy, drawing, crying.)</li>
+                    </ul>
+                    
+                    <p><em>(Write all ideas without judgment. They do not have to be "healthy"; they just have to be safe and school-appropriate.)</em></p>
+                </div>
+
+                <div class="lesson-section">
+                    <h4>4. Activity: Care Plan Card (12–15 minutes)</h4>
+                    
+                    <p><strong>Individual Care Plan Card:</strong></p>
+                    <p>Give each child a card or paper divided into three sections:</p>
+                    
+                    <p><strong>Front:</strong></p>
+                    <ul>
+                        <li>Picture or name of one part they want to care for.</li>
+                    </ul>
+                    
+                    <p><strong>Back:</strong></p>
+                    <ul>
+                        <li>"This part shows up when…" (one sentence)</li>
+                        <li>"In my body it feels like…" (one or two words)</li>
+                        <li>"It feels better when I…" (three choices they will try this week)</li>
+                    </ul>
+                    
+                    <p><em>(Children complete this. They choose one concrete action they are willing to try in real life.)</em></p>
+                </div>
+
+                <div class="lesson-section">
+                    <h4>5. Closing (3–5 minutes)</h4>
+                    
+                    <p><strong>Guided settling image:</strong></p>
+                    <p>"Close your eyes if that feels okay. Imagine your part in a safe place in your garden. Imagine giving it one of the helpful things from your card. Notice what your body feels like now. Is it a little softer? A little calmer?"</p>
+                    
+                    <p><em>(Pause 30 seconds.)</em></p>
+                    
+                    <p><strong>Final words:</strong></p>
+                    <p>"Self is the gardener who can notice seeds, listen to parts, and choose what to water. You get to make those choices."</p>
+                </div>
+            </div>
+
+            <!-- Extension Tab -->
+            <div id="extension" class="tab-pane">
+                <h2>Extension Lesson (Optional): A Part Speaks in a Poem or Song</h2>
+                
+                <div class="targets">
+                    <h4>Adult Aim</h4>
+                    <p>Offer a bounded creative way to give voice to a part and deepen understanding. Use externalizing language (art, poetry, character voice) so children do not over-identify with a difficult feeling. Always end by returning to Self's response.</p>
+                    
+                    <h4>Child Learning Targets</h4>
+                    <ul>
+                        <li>I can express what a part thinks or feels in my own voice or a part's voice.</li>
+                        <li>I can also express how Self responds to that part.</li>
+                    </ul>
+                </div>
+
+                <h3>Lesson Flow (25–30 minutes)</h3>
+
+                <div class="lesson-section">
+                    <h4>1. Safety Frame and Context (3–5 minutes)</h4>
+                    
+                    <p><strong>Adult says:</strong></p>
+                    <p>"Today we will let one part speak in words or song. We will choose a feeling that is safe to explore here at school. If a feeling feels too big or uncomfortable, you can pick a different one, or you can write from a helper part instead.</p>
+                    
+                    <p>"We are not trying to get everything out. We are practicing listening and caring."</p>
+                    
+                    <p><strong>Somatic check-in and breath</strong> (same as before):</p>
+                    <p>"Let's take one slow breath together so our bodies know this is safe."</p>
+                </div>
+
+                <div class="lesson-section">
+                    <h4>2. Option A: Part-Voice Poem (10–15 minutes)</h4>
+                    
+                    <p><strong>Write these sentence starters on the board:</strong></p>
+                    <ul>
+                        <li>"I am the part that shows up when…"</li>
+                        <li>"I feel in the body like…"</li>
+                        <li>"I try to help you by…"</li>
+                        <li>"I feel calmer when you…"</li>
+                    </ul>
+                    
+                    <p><strong>Instructions:</strong></p>
+                    <p>"Using these lines, write or tell me what your part would say. You can dictate to an adult, fill in the frames, or write it yourself, depending on what feels right."</p>
+                    
+                    <p><em>(Children work. Adult scribe if needed.)</em></p>
+                    
+                    <p><strong>After the part stanza, add a Self line:</strong></p>
+                    <p>"Now, what would Self say back to this part?"</p>
+                    
+                    <p>Adult writes: "From Self: I hear you. I will try to…"</p>
+                    
+                    <p><em>(Children complete: "I will try to listen better," "I will try to slow down," etc.)</em></p>
+                </div>
+
+                <div class="lesson-section">
+                    <h4>3. Option B: Class Call-and-Response Song (10–15 minutes)</h4>
+                    
+                    <p><strong>Choose one common part as a group:</strong></p>
+                    <p>"Let's pick one part that many of us have. How about the part that worries about school? Or the part that gets mad about fairness?"</p>
+                    
+                    <p><em>(Vote or let children choose.)</em></p>
+                    
+                    <p><strong>Create verses in the part's voice:</strong></p>
+                    <p>"What would this part say? How would it describe itself?"</p>
+                    
+                    <p>Example:</p>
+                    <ul>
+                        <li>"Sometimes I twist your tummy when there is a test."</li>
+                        <li>"I show up when you think you might get things wrong."</li>
+                    </ul>
+                    
+                    <p><strong>Create a refrain in Self's voice:</strong></p>
+                    <p>"And what would Self say back?"</p>
+                    
+                    <p>Example:</p>
+                    <ul>
+                        <li>"I hear you. Let's breathe and remember who helps us."</li>
+                        <li>"You care about doing well. That is good. I am here now."</li>
+                    </ul>
+                    
+                    <p><em>(Sing it together a few times. Keep it simple and somewhat playful, not heavy.)</em></p>
+                </div>
+
+                <div class="lesson-section">
+                    <h4>4. Closing: Re-anchor in Self (5 minutes)</h4>
+                    
+                    <p><strong>Reflection:</strong></p>
+                    <ul>
+                        <li>"What did you learn about this part?"</li>
+                        <li>"What did Self say that felt helpful?"</li>
+                    </ul>
+                    
+                    <p><em>(Children answer or pass.)</em></p>
+                    
+                    <p><strong>Final grounding:</strong></p>
+                    <p>"Let's take one slow breath. Now notice one thing in your body that feels calm or okay—maybe your hands, your feet, your back against the chair."</p>
+                    
+                    <p><em>(Let them name it: "My feet on the ground." "My hands are warm.")</em></p>
+                    
+                    <p>"That is Self, noticing and caring. Good work today."</p>
+                </div>
+            </div>
+
+            <!-- Printables Tab -->
+            <div id="printables" class="tab-pane">
+                <h2>Printable Resources</h2>
+                
+                <p>Click the print buttons below to generate worksheets for your students. These are designed to be printed and used during the lessons.</p>
+
+                <div class="printable-card">
+                    <h3>Body Outline Worksheet</h3>
+                    <p>Used in Lesson 1 for somatic check-in. Children circle or mark where they feel emotions in their body.</p>
+                    <button class="print-btn" onclick="showPrintable('bodyOutlinePrint')">View & Print</button>
+                </div>
+
+                <div class="printable-card">
+                    <h3>Feeling Seed Drawing Sheet</h3>
+                    <p>Used in Lesson 1. Space for children to draw their feeling seed or part with sentence frames.</p>
+                    <button class="print-btn" onclick="showPrintable('seedDrawingPrint')">View & Print</button>
+                </div>
+
+                <div class="printable-card">
+                    <h3>Questions for Parts Poster</h3>
+                    <p>Used in Lesson 2. Display these questions to help children practice asking their parts questions from Self.</p>
+                    <button class="print-btn" onclick="showPrintable('questionsPrint')">View & Print</button>
+                </div>
+
+                <div class="printable-card">
+                    <h3>Care Plan Card Template</h3>
+                    <p>Used in Lesson 3. Children create a personal care plan for one part they want to support.</p>
+                    <button class="print-btn" onclick="showPrintable('carePlanPrint')">View & Print</button>
+                </div>
+
+                <div class="printable-card">
+                    <h3>Part-Voice Poem Template</h3>
+                    <p>Used in Extension Lesson. Sentence frames for children to write from a part's perspective.</p>
+                    <button class="print-btn" onclick="showPrintable('poemPrint')">View & Print</button>
+                </div>
+
+                <!-- Hidden printable templates -->
+            </div>
+
+            <!-- Teacher Notes Tab -->
+            <div id="notes" class="tab-pane">
+                <h2>Notes for Teachers</h2>
+                
+                <h3>Scope and Sequence</h3>
+                
+                <div class="info-box">
+                    <h4>Why These Ideas Build Incrementally</h4>
+                    <ul>
+                        <li><strong>Lesson 1</strong> introduces the core metaphor (garden/seeds) and the basic concept (I have parts). It does not ask children to do anything with the parts yet—only to notice and name them.</li>
+                        <li><strong>Lesson 2</strong> adds the idea of Self and asks children to practice one simple dialogue: asking a part one question. This is the first moment of "stepping back" and relating to a feeling, rather than just having it.</li>
+                        <li><strong>Lesson 3</strong> adds the element of action: "If I have a part, what do I do about it?" It connects feeling to concrete strategy and introduces the idea that my choices matter.</li>
+                        <li><strong>Extension</strong> deepens this with creative expression, only after children have already practiced noticing, listening, and caring.</li>
+                    </ul>
+                </div>
+
+                <h3>Differentiation by Age (Within the 6–9 Range)</h3>
+                
+                <div class="lesson-section">
+                    <h4>Ages 6–7:</h4>
+                    <ul>
+                        <li>Shorter role-plays (2–3 minutes).</li>
+                        <li>More visual supports (lots of drawing, fewer words).</li>
+                        <li>Simpler sentence frames; dictation preferred over writing.</li>
+                        <li>Stick to mild emotions (happy, silly, calm, worried about small things).</li>
+                    </ul>
+                </div>
+
+                <div class="lesson-section">
+                    <h4>Ages 8–9:</h4>
+                    <ul>
+                        <li>Longer dialogues (4–5 minutes).</li>
+                        <li>Can write more independently.</li>
+                        <li>Can handle slightly more nuanced feelings (embarrassed, frustrated, left out).</li>
+                        <li>More time for brainstorm and reflection.</li>
+                    </ul>
+                </div>
+
+                <h3>Ongoing Practice Between Lessons</h3>
+                
+                <p>In real moments (not full lessons):</p>
+                <ul>
+                    <li>When a child is upset, a teacher might say: "I notice you have an angry part right now. What is it trying to tell you?" or "What would help that part feel better?"</li>
+                    <li>Build a classroom poster: "Questions for parts" (from Lesson 2) or "Care ideas" (from Lesson 3) that you reference all year.</li>
+                    <li>Brief check-ins at circle: "Which part of you showed up today?" or "What seed did you water today?"</li>
+                </ul>
+
+                <h3>Guardrails for Adults</h3>
+                
+                <div class="warning-box">
+                    <h4>Important Boundaries</h4>
+                    <ul>
+                        <li>Keep it light and playful, not clinical or therapeutic.</li>
+                        <li>Do not push a child to share. Offer the invitation; respect the pass.</li>
+                        <li>Do not use this framework to process trauma or painful disclosures. If a child shares something serious, listen, thank them, and connect them to a counselor or trusted adult.</li>
+                        <li>Model the language yourself so it becomes normalized: "A part of me is tired today" or "My calm part is strong when I take a walk."</li>
+                        <li>Always include an opt-out: "You can do this, or you can sit and observe."</li>
+                    </ul>
+                </div>
+
+                <div class="references">
+                    <h3>References</h3>
+                    <ol>
+                        <li>World Happiness Foundation. (2021). "Thich Nhat Hanh – The Importance of Planting Seeds." Retrieved from https://worldhappiness.foundation/blog/happiness/thich-nhat-hanh-the-importance-of-planting-seeds/</li>
+                        <li>Psychology Today. "Internal Family Systems Therapy." Retrieved from https://www.psychologytoday.com/us/therapy-types/internal-family-systems-therapy</li>
+                        <li>Durlak, J. A., et al. (2014). "The Core Components of Evidence-Based Social Emotional Learning Programs." Journal of Educational and Psychological Consultation, 24(4), 295-310.</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Seeds and Parts • A Lifespace Education Resource</p>
+            <p style="margin-top: 10px; font-size: 0.85rem;">Based on the work of Thich Nhat Hanh and Internal Family Systems</p>
+        </footer>
+    </div>
+
+    <script>
+        function openTab(evt, tabName) {
+            // Hide all tab panes
+            const tabPanes = document.getElementsByClassName('tab-pane');
+            for (let i = 0; i < tabPanes.length; i++) {
+                tabPanes[i].classList.remove('active');
+            }
+            
+            // Remove active class from all buttons
+            const tabButtons = document.getElementsByClassName('tab-btn');
+            for (let i = 0; i < tabButtons.length; i++) {
+                tabButtons[i].classList.remove('active');
+            }
+            
+            // Show the selected tab and mark button as active
+            document.getElementById(tabName).classList.add('active');
+            evt.currentTarget.classList.add('active');
+            
+            // Scroll to top of content
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showPrintable(templateId) {
+            // Hide all templates first
+            const allTemplates = document.querySelectorAll('.printable-template');
+            allTemplates.forEach(t => t.style.display = 'none');
+            
+            // Hide main content
+            const container = document.querySelector('.container');
+            container.style.display = 'none';
+            
+            // Show the selected template with inline style
+            const template = document.getElementById(templateId);
+            template.style.display = 'block';
+            template.style.visibility = 'visible';
+            
+            // Set body background to white for printables
+            document.body.style.background = 'white';
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        function hidePrintable() {
+            // Hide all templates
+            const templates = document.querySelectorAll('.printable-template');
+            templates.forEach(t => {
+                t.style.display = 'none';
+                t.style.visibility = 'hidden';
+            });
+            
+            // Show main content
+            const container = document.querySelector('.container');
+            container.style.display = 'block';
+            
+            // Restore body background
+            document.body.style.background = '';
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+                const activeBtn = document.querySelector('.tab-btn.active');
+                const allBtns = Array.from(document.querySelectorAll('.tab-btn'));
+                const currentIndex = allBtns.indexOf(activeBtn);
+                
+                let newIndex;
+                if (e.key === 'ArrowLeft') {
+                    newIndex = currentIndex > 0 ? currentIndex - 1 : allBtns.length - 1;
+                } else {
+                    newIndex = currentIndex < allBtns.length - 1 ? currentIndex + 1 : 0;
+                }
+                
+                allBtns[newIndex].click();
+            }
+        });
+    </script>
+
+    <!-- Printable Templates (outside container) -->
+    <div id="bodyOutlinePrint" class="printable-template">
+        <div class="print-header">
+            <button class="back-btn" onclick="hidePrintable()">← Back to Curriculum</button>
+            <button class="print-now-btn" onclick="window.print()">Print This Page</button>
+        </div>
+        <div style="padding: 40px; font-family: 'Work Sans', sans-serif;">
+            <h2 style="text-align: center; margin-bottom: 30px;">Where Do I Feel It?</h2>
+            <p style="text-align: center; margin-bottom: 40px;">Circle or mark the place where you feel your strongest feeling.</p>
+            
+            <div style="text-align: center; margin: 60px 0;">
+                <svg width="200" height="400" viewBox="0 0 200 400" style="border: 2px solid #8B9D83;">
+                    <!-- Simple body outline -->
+                    <ellipse cx="100" cy="50" rx="40" ry="50" fill="none" stroke="#4A5D47" stroke-width="2"/>
+                    <rect x="75" y="95" width="50" height="100" rx="10" fill="none" stroke="#4A5D47" stroke-width="2"/>
+                    <line x1="75" y1="100" x2="35" y2="180" stroke="#4A5D47" stroke-width="2"/>
+                    <line x1="125" y1="100" x2="165" y2="180" stroke="#4A5D47" stroke-width="2"/>
+                    <line x1="80" y1="195" x2="70" y2="350" stroke="#4A5D47" stroke-width="2"/>
+                    <line x1="120" y1="195" x2="130" y2="350" stroke="#4A5D47" stroke-width="2"/>
+                </svg>
+            </div>
+            
+            <div style="margin-top: 40px;">
+                <p style="font-size: 18px; margin-bottom: 15px;"><strong>My feeling feels like:</strong></p>
+                <div style="border-bottom: 2px solid #8B9D83; width: 100%; height: 40px;"></div>
+                
+                <p style="font-size: 18px; margin: 30px 0 15px;"><strong>One word for this feeling:</strong></p>
+                <div style="border-bottom: 2px solid #8B9D83; width: 100%; height: 40px;"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="seedDrawingPrint" class="printable-template">
+        <div class="print-header">
+            <button class="back-btn" onclick="hidePrintable()">← Back to Curriculum</button>
+            <button class="print-now-btn" onclick="window.print()">Print This Page</button>
+        </div>
+        <div style="padding: 40px; font-family: 'Work Sans', sans-serif;">
+            <h2 style="text-align: center; margin-bottom: 20px;">My Feeling Seed or Part</h2>
+            <p style="text-align: center; margin-bottom: 40px; font-style: italic;">Draw your feeling as a seed or character. Give it a name if you want.</p>
+            
+            <div style="border: 3px solid #8B9D83; min-height: 300px; border-radius: 12px; margin: 30px 0; padding: 20px;">
+                <p style="text-align: center; color: #8B9D83; margin-top: 120px;">Draw here</p>
+            </div>
+            
+            <div style="margin-top: 40px;">
+                <p style="font-size: 18px; margin-bottom: 10px;"><strong>This part shows up when:</strong></p>
+                <div style="border-bottom: 2px solid #8B9D83; width: 100%; min-height: 30px; margin-bottom: 25px;"></div>
+                <div style="border-bottom: 2px solid #8B9D83; width: 100%; min-height: 30px; margin-bottom: 25px;"></div>
+                
+                <p style="font-size: 18px; margin: 30px 0 10px;"><strong>In my body it feels like:</strong></p>
+                <div style="border-bottom: 2px solid #8B9D83; width: 100%; min-height: 30px; margin-bottom: 25px;"></div>
+                <div style="border-bottom: 2px solid #8B9D83; width: 100%; min-height: 30px;"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="questionsPrint" class="printable-template">
+        <div class="print-header">
+            <button class="back-btn" onclick="hidePrintable()">← Back to Curriculum</button>
+            <button class="print-now-btn" onclick="window.print()">Print This Page</button>
+        </div>
+        <div style="padding: 60px; font-family: 'Work Sans', sans-serif;">
+            <h1 style="text-align: center; margin-bottom: 50px; font-size: 42px; color: #4A5D47;">Questions for Parts</h1>
+            <p style="text-align: center; margin-bottom: 60px; font-size: 20px; color: #7D6B5D;">When Self listens to a part, try asking:</p>
+            
+            <div style="background: rgba(139, 157, 131, 0.15); border-left: 8px solid #8B9D83; padding: 30px; margin: 40px 0; border-radius: 8px;">
+                <p style="font-size: 28px; margin-bottom: 30px; color: #4A5D47;">What are you worried/mad/sad about?</p>
+            </div>
+            
+            <div style="background: rgba(139, 157, 131, 0.15); border-left: 8px solid #8B9D83; padding: 30px; margin: 40px 0; border-radius: 8px;">
+                <p style="font-size: 28px; margin-bottom: 30px; color: #4A5D47;">When do you usually show up?</p>
+            </div>
+            
+            <div style="background: rgba(139, 157, 131, 0.15); border-left: 8px solid #8B9D83; padding: 30px; margin: 40px 0; border-radius: 8px;">
+                <p style="font-size: 28px; margin-bottom: 30px; color: #4A5D47;">What do you wish I knew?</p>
+            </div>
+            
+            <p style="text-align: center; margin-top: 60px; font-size: 18px; color: #7D6B5D; font-style: italic;">Self is calm, kind, and curious.</p>
+        </div>
+    </div>
+
+    <div id="carePlanPrint" class="printable-template">
+        <div class="print-header">
+            <button class="back-btn" onclick="hidePrintable()">← Back to Curriculum</button>
+            <button class="print-now-btn" onclick="window.print()">Print This Page</button>
+        </div>
+        <div style="padding: 40px; font-family: 'Work Sans', sans-serif;">
+            <h2 style="text-align: center; margin-bottom: 30px; color: #4A5D47;">My Care Plan Card</h2>
+            
+            <div style="border: 3px solid #8B9D83; border-radius: 12px; padding: 30px; margin: 30px 0;">
+                <h3 style="color: #8B9D83; margin-bottom: 20px;">The part I want to care for:</h3>
+                <div style="border: 2px dashed #8B9D83; min-height: 150px; border-radius: 8px; margin: 20px 0; padding: 15px;">
+                    <p style="text-align: center; color: #8B9D83; margin-top: 50px;">Draw or name your part here</p>
+                </div>
+            </div>
+            
+            <div style="margin-top: 40px;">
+                <p style="font-size: 18px; margin-bottom: 10px;"><strong>This part shows up when:</strong></p>
+                <div style="border-bottom: 2px solid #8B9D83; width: 100%; min-height: 30px; margin-bottom: 30px;"></div>
+                
+                <p style="font-size: 18px; margin-bottom: 10px;"><strong>In my body it feels like:</strong></p>
+                <div style="border-bottom: 2px solid #8B9D83; width: 100%; min-height: 30px; margin-bottom: 30px;"></div>
+                
+                <p style="font-size: 18px; margin-bottom: 15px;"><strong>It feels better when I:</strong></p>
+                <div style="padding-left: 20px;">
+                    <p style="margin: 15px 0;">1. <span style="border-bottom: 2px solid #8B9D83; display: inline-block; width: 80%; min-height: 25px;"></span></p>
+                    <p style="margin: 15px 0;">2. <span style="border-bottom: 2px solid #8B9D83; display: inline-block; width: 80%; min-height: 25px;"></span></p>
+                    <p style="margin: 15px 0;">3. <span style="border-bottom: 2px solid #8B9D83; display: inline-block; width: 80%; min-height: 25px;"></span></p>
+                </div>
+            </div>
+            
+            <p style="text-align: center; margin-top: 50px; font-style: italic; color: #7D6B5D;">Self is the gardener who can choose what to water.</p>
+        </div>
+    </div>
+
+    <div id="poemPrint" class="printable-template">
+        <div class="print-header">
+            <button class="back-btn" onclick="hidePrintable()">← Back to Curriculum</button>
+            <button class="print-now-btn" onclick="window.print()">Print This Page</button>
+        </div>
+        <div style="padding: 40px; font-family: 'Work Sans', sans-serif;">
+            <h2 style="text-align: center; margin-bottom: 30px; color: #4A5D47;">A Part Speaks: My Poem</h2>
+            
+            <div style="background: rgba(139, 157, 131, 0.1); border-radius: 12px; padding: 30px; margin: 30px 0;">
+                <h3 style="color: #8B9D83; margin-bottom: 20px;">From My Part:</h3>
+                
+                <p style="margin: 25px 0;"><strong>I am the part that shows up when:</strong></p>
+                <div style="border-bottom: 2px solid #8B9D83; width: 100%; min-height: 30px; margin-bottom: 20px;"></div>
+                <div style="border-bottom: 2px solid #8B9D83; width: 100%; min-height: 30px; margin-bottom: 30px;"></div>
+                
+                <p style="margin: 25px 0;"><strong>I feel in the body like:</strong></p>
+                <div style="border-bottom: 2px solid #8B9D83; width: 100%; min-height: 30px; margin-bottom: 20px;"></div>
+                <div style="border-bottom: 2px solid #8B9D83; width: 100%; min-height: 30px; margin-bottom: 30px;"></div>
+                
+                <p style="margin: 25px 0;"><strong>I try to help you by:</strong></p>
+                <div style="border-bottom: 2px solid #8B9D83; width: 100%; min-height: 30px; margin-bottom: 20px;"></div>
+                <div style="border-bottom: 2px solid #8B9D83; width: 100%; min-height: 30px; margin-bottom: 30px;"></div>
+                
+                <p style="margin: 25px 0;"><strong>I feel calmer when you:</strong></p>
+                <div style="border-bottom: 2px solid #8B9D83; width: 100%; min-height: 30px; margin-bottom: 20px;"></div>
+                <div style="border-bottom: 2px solid #8B9D83; width: 100%; min-height: 30px; margin-bottom: 30px;"></div>
+            </div>
+            
+            <div style="background: rgba(201, 169, 110, 0.15); border-radius: 12px; padding: 30px; margin: 30px 0;">
+                <h3 style="color: #7D6B5D; margin-bottom: 20px;">From Self:</h3>
+                
+                <p style="margin: 25px 0;"><strong>I hear you. I will try to:</strong></p>
+                <div style="border-bottom: 2px solid #7D6B5D; width: 100%; min-height: 30px; margin-bottom: 20px;"></div>
+                <div style="border-bottom: 2px solid #7D6B5D; width: 100%; min-height: 30px; margin-bottom: 20px;"></div>
+                <div style="border-bottom: 2px solid #7D6B5D; width: 100%; min-height: 30px;"></div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
